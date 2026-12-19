@@ -24,7 +24,7 @@
 | D1 · перезапис зайнятої клітинки | `3b86a073a9df` | REJECTED (unit 20/23) | [D1](reports/D1-3b86a073a9df.json) | |
 | D2 · UI не показує «Переміг X» | `ed904e2ee9d7` | REJECTED (e2e 5/8) | [D2](reports/D2-ed904e2ee9d7.json) | |
 | fixed | `29d29b215883` | ACCEPTED (8/8) | [fixed](reports/fixed-29d29b215883.json) | |
-| агент, спроба 1 | | | | |
+| агент, спроба 1 | `051db30db48f` | ACCEPTED (8/8) | [agent-1](reports/agent-1-051db30db48f.json) · [журнал](agent-log.md) · [код](agent/) | |
 
 Відео: _посилання або «у PR»_
 
