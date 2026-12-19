@@ -26,8 +26,10 @@
 | fixed | `29d29b215883` | ACCEPTED (8/8) | [fixed](reports/fixed-29d29b215883.json) | |
 | агент + D1 (копія коду агента) | `ea5a45f9424d` | REJECTED (unit 20/23) | [agent-D1](reports/agent-D1-ea5a45f9424d.json) · [patch](defects/D1-agent.patch) | |
 | агент + D2 (копія коду агента) | `ae082fe5ba44` | REJECTED (e2e 5/8) | [agent-D2](reports/agent-D2-ae082fe5ba44.json) · [patch](defects/D2-agent.patch) | |
+| агент, повторне приймання на поточному перевірнику (для релізу) | `051db30db48f` | ACCEPTED (23/23 · 1/1 · 8/8, `control` `1c2dc125…`) | [recheck-v2](reports/agent-recheck-v2-051db30db48f.json) · [release](gates-log.md) | |
 | агент, повторне приймання | `051db30db48f` | ACCEPTED (8/8) | [recheck](reports/agent-recheck-051db30db48f.json) | |
 | агент, спроба 2 (остання) | `82a4f67278ab` | ACCEPTED (8/8) | [agent-2](reports/agent-2-82a4f67278ab.json) · [код](agent-2/) | |
+| агент, спроба 3 (понад ліміт, не приймання) | `84a97765ed3f` | NOT_EARNED (ліміт 2 спроби; етапи не запускались) | [agent-3](reports/agent-3-84a97765ed3f.json) · [код](agent-3/) · [журнал](agent-log.md) |
 | агент + UX1 (UX-дефект, який фабрика не бачить) | `f85756b239bd` | ACCEPTED (8/8), критик знайшов 2 high · 4 medium | [agent-UX1](reports/agent-UX1-f85756b239bd.json) · [critic](reports/critic-agent-UX1-f85756b239bd.json) · [patch](defects/UX1-agent.patch) | |
 | критик на коді агента (спроба 1) | `051db30db48f` | OK: 0 high · 4 medium · 4 low, $0.1478 | [critic](reports/critic-agent-051db30db48f.json) | |
 | агент, спроба 1 | `051db30db48f` | ACCEPTED (8/8) | [agent-1](reports/agent-1-051db30db48f.json) · [журнал](agent-log.md) · [код](agent/) | |

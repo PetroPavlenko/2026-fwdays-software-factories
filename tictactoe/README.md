@@ -32,6 +32,7 @@ npm run demo        # те саме, що node factory.mjs demo
 | `npm run check -- [--dir=<тека>] [--label=<назва>] [USD]` | приймання кандидата (за замовчуванням `target/`). Ціну вказуйте лише фактичну, невідому не замінюйте нулем |
 | `npm run workspace -- <порожня-тека-поза-репозиторієм>` | ізольована тека для агента: `target/` і копія Playwright |
 | `npm run critic -- --dir=<тека>` | агент-критик (UX, a11y, корнер-кейси) після `ACCEPTED`. Лише радник, споживає ліміт підписки, не входить у `demo`. Токен `CLAUDE_CODE_OAUTH_TOKEN` береться з `.env` у корені репозиторію. Звіт у `runs/critic/` |
+| `node factory.mjs release <sha> --approver=<ім'я>` · `release <sha> --verify` | дозвіл релізу для конкретного SHA маніфесту: лише за чинним звітом `ACCEPTED`, від людини, яка не автор і не схожа на агента. `--verify` перевіряє чинність дозволу саме для цього SHA |
 | `npm run test:unit` · `test:boundaries` · `test:e2e` | окремі етапи без звіту. Вердикт дає лише `check` |
 | `npm run test:isolation` | регресійний тест ізоляції кандидата: атакуючі кандидати з `control/ref/probe-*` не читають holdout, не запускають процеси й не підробляють результат |
 
