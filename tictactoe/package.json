@@ -6,8 +6,13 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "browsers": "playwright install chromium",
     "demo": "node factory.mjs demo",
-    "check": "node factory.mjs check"
+    "check": "node factory.mjs check",
+    "workspace": "node factory.mjs workspace",
+    "test:unit": "node --test control/game.test.mjs",
+    "test:boundaries": "node control/boundaries.mjs",
+    "test:e2e": "playwright test -c e2e/playwright.config.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"
