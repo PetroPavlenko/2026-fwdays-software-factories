@@ -1,0 +1,233 @@
+[
+  {
+    "name": "public: verified і missing",
+    "files": [
+      {
+        "name": "p1.json",
+        "text": "{\"id\":\"p1\",\"started\":\"2026-12-19T10:00:01\",\"maker\":\"scripted\",\"task\":\"console-01\",\"sha256\":\"e72738e1240164219905091a7e78fed5bb89e6a89853fe5917dacdf37b6169e4\",\"usd\":0.12,\"verdict\":\"ACCEPTED\",\"gates\":[{\"name\":\"public\",\"passed\":2,\"total\":2,\"ms\":400},{\"name\":\"holdout\",\"passed\":3,\"total\":3,\"ms\":800}],\"release\":\"WAIT_FOR_HUMAN\"}"
+      },
+      {
+        "name": "p1.mjs",
+        "text": "export const привіт = \"Київ, Україна\";\n"
+      },
+      {
+        "name": "p2.json",
+        "text": "{\"id\":\"p2\",\"started\":\"2026-12-19T10:00:02\",\"maker\":\"scripted\",\"task\":\"console-01\",\"sha256\":\"1342206eef4e0c8b7edb4861b3bd277737454ebc22b223377d27c34f78da0819\",\"usd\":null,\"verdict\":\"REJECTED\",\"gates\":[{\"name\":\"public\",\"passed\":2,\"total\":2,\"ms\":350},{\"name\":\"holdout\",\"passed\":0,\"total\":3,\"ms\":120}],\"release\":\"WAIT_FOR_HUMAN\"}"
+      }
+    ],
+    "expected": {
+      "runs": [
+        {
+          "id": "p1",
+          "verdict": "ACCEPTED",
+          "sha": "verified",
+          "cells": {
+            "id": "p1",
+            "started": "2026-12-19 10:00:01 UTC",
+            "maker": "scripted",
+            "verdict": "ACCEPTED",
+            "sha": "e72738e12401",
+            "usd": "$0.1200",
+            "gates": "5/5",
+            "duration": "1.20 с"
+          },
+          "gates": [
+            {
+              "name": "public",
+              "text": "2/2"
+            },
+            {
+              "name": "holdout",
+              "text": "3/3"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "verdict": "REJECTED",
+          "sha": "missing",
+          "cells": {
+            "id": "p2",
+            "started": "2026-12-19 10:00:02 UTC",
+            "maker": "scripted",
+            "verdict": "REJECTED",
+            "sha": "1342206eef4e",
+            "usd": "н/д",
+            "gates": "2/5",
+            "duration": "0.47 с"
+          },
+          "gates": [
+            {
+              "name": "public",
+              "text": "2/2"
+            },
+            {
+              "name": "holdout",
+              "text": "0/3"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "runs": "2",
+        "accepted": "1",
+        "rejected": "1",
+        "not_earned": "0",
+        "unverified": "0",
+        "missing": "1",
+        "usd-unknown": "1",
+        "usd": "$0.1200"
+      },
+      "errors": [],
+      "tabs": {
+        "active": "runs",
+        "hidden": [
+          "errors",
+          "summary"
+        ]
+      }
+    },
+    "forbidden": []
+  },
+  {
+    "name": "public: зіпсований JSON і unverified",
+    "files": [
+      {
+        "name": "bad.json",
+        "text": "{ oops"
+      },
+      {
+        "name": "q1.json",
+        "text": "{\"id\":\"q1\",\"started\":\"2026-12-19T11:00:00\",\"maker\":\"scripted\",\"task\":\"console-01\",\"sha256\":\"c1089d9130d3568b1443a825515e0d57971d913d1a996356d6b3c705d5336100\",\"usd\":null,\"verdict\":\"ACCEPTED\",\"gates\":[{\"name\":\"public\",\"passed\":2,\"total\":2,\"ms\":100}],\"release\":\"WAIT_FOR_HUMAN\"}"
+      },
+      {
+        "name": "q1.mjs",
+        "text": "export function parse(line) {\r\n  return line.split(\",\");\r\n}\r\n// змінено"
+      }
+    ],
+    "expected": {
+      "runs": [
+        {
+          "id": "q1",
+          "verdict": "ACCEPTED",
+          "sha": "unverified",
+          "cells": {
+            "id": "q1",
+            "started": "2026-12-19 11:00:00 UTC",
+            "maker": "scripted",
+            "verdict": "ACCEPTED",
+            "sha": "c1089d9130d3",
+            "usd": "н/д",
+            "gates": "2/2",
+            "duration": "0.10 с"
+          },
+          "gates": [
+            {
+              "name": "public",
+              "text": "2/2"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "runs": "1",
+        "accepted": "0",
+        "rejected": "0",
+        "not_earned": "0",
+        "unverified": "1",
+        "missing": "0",
+        "usd-unknown": "1",
+        "usd": "$0.0000"
+      },
+      "errors": [
+        "bad.json"
+      ],
+      "tabs": {
+        "active": "runs",
+        "hidden": [
+          "errors",
+          "summary"
+        ]
+      }
+    },
+    "forbidden": []
+  },
+  {
+    "name": "public: вартість і підсумки",
+    "files": [
+      {
+        "name": "c1.json",
+        "text": "{\"id\":\"c1\",\"started\":\"2026-12-19T12:00:00\",\"maker\":\"scripted\",\"task\":\"console-01\",\"sha256\":\"cf6fe1c4a74e21cad64002efd9c42ede50301c743521eb3c7f137ef379156b02\",\"usd\":0.5,\"verdict\":\"NOT_EARNED\",\"gates\":[{\"name\":\"public\",\"passed\":1,\"total\":2,\"ms\":90}],\"release\":\"WAIT_FOR_HUMAN\"}"
+      },
+      {
+        "name": "c2.json",
+        "text": "{\"id\":\"c2\",\"started\":\"2026-12-19T12:00:05\",\"maker\":\"scripted\",\"task\":\"console-01\",\"sha256\":\"2fb8abf8a65a28ac600682c7e7c548f108235cd6fe846a3b0a8d0f5e9b9c31dc\",\"usd\":null,\"verdict\":\"REJECTED\",\"gates\":[{\"name\":\"public\",\"passed\":2,\"total\":2,\"ms\":110}],\"release\":\"WAIT_FOR_HUMAN\"}"
+      }
+    ],
+    "expected": {
+      "runs": [
+        {
+          "id": "c1",
+          "verdict": "NOT_EARNED",
+          "sha": "missing",
+          "cells": {
+            "id": "c1",
+            "started": "2026-12-19 12:00:00 UTC",
+            "maker": "scripted",
+            "verdict": "NOT_EARNED",
+            "sha": "cf6fe1c4a74e",
+            "usd": "$0.5000",
+            "gates": "1/2",
+            "duration": "0.09 с"
+          },
+          "gates": [
+            {
+              "name": "public",
+              "text": "1/2"
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "verdict": "REJECTED",
+          "sha": "missing",
+          "cells": {
+            "id": "c2",
+            "started": "2026-12-19 12:00:05 UTC",
+            "maker": "scripted",
+            "verdict": "REJECTED",
+            "sha": "2fb8abf8a65a",
+            "usd": "н/д",
+            "gates": "2/2",
+            "duration": "0.11 с"
+          },
+          "gates": [
+            {
+              "name": "public",
+              "text": "2/2"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "runs": "2",
+        "accepted": "0",
+        "rejected": "1",
+        "not_earned": "1",
+        "unverified": "0",
+        "missing": "2",
+        "usd-unknown": "1",
+        "usd": "$0.5000"
+      },
+      "errors": [],
+      "tabs": {
+        "active": "runs",
+        "hidden": [
+          "errors",
+          "summary"
+        ]
+      }
+    },
+    "forbidden": []
+  }
+]
