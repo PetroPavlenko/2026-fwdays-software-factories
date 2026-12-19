@@ -1,6 +1,7 @@
 // Запускач приймання TTT-01.
 //   node factory.mjs demo
 //   node factory.mjs check [--dir=target] [--label=agent] [USD]
+//   node factory.mjs workspace <порожня-тека-поза-репозиторієм>
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync, cpSync, rmSync, mkdtempSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
@@ -18,8 +19,8 @@ const args = process.argv.slice(2);
 const mode = args.shift();
 const flags = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => a.slice(2).split('=')));
 const positional = args.filter(a => !a.startsWith('--'));
-if (!['demo', 'check'].includes(mode) || (positional[0] !== undefined && !/^\d+(\.\d+)?$/.test(positional[0]))) {
-  console.error('node factory.mjs demo | node factory.mjs check [--dir=target] [--label=agent] [USD]');
+if (!['demo', 'check', 'workspace'].includes(mode) || (mode !== 'workspace' && positional[0] !== undefined && !/^\d+(\.\d+)?$/.test(positional[0]))) {
+  console.error('node factory.mjs demo | check [--dir=target] [--label=agent] [USD] | workspace <тека>');
   process.exit(2);
 }
 
@@ -51,7 +52,7 @@ const contract = fileSha('target/task.md');
 function scope(dir) {
   const problems = [];
   for (const name of readdirSync(dir)) {
-    if (!OWN.includes(name) && !FIXED.includes(name)) problems.push(`зайвий файл ${name}`);
+    if (name !== 'node_modules' && !OWN.includes(name) && !FIXED.includes(name)) problems.push(`зайвий файл ${name}`);
   }
   for (const name of FIXED) {
     if (existsSync(resolve(dir, name)) && fileSha(resolve(dir, name)) !== fileSha(resolve('target', name))) problems.push(`змінено ${name}`);
@@ -131,7 +132,20 @@ function check(dir, maker, usd) {
   return verdict;
 }
 
-if (mode === 'demo') {
+if (mode === 'workspace') {
+  // Ізольована робоча тека для агента: лише target/ і копія залежностей Playwright для smoke.mjs.
+  const dest = resolve(positional[0] ?? '');
+  if (!positional[0] || relative(root, dest).startsWith('..') === false) {
+    console.error('Вкажіть порожню теку поза репозиторієм: node factory.mjs workspace /tmp/ttt-agent');
+    process.exit(2);
+  }
+  if (existsSync(dest) && readdirSync(dest).length) { console.error('Тека не порожня:', dest); process.exit(2); }
+  cpSync('target', dest, { recursive: true });
+  for (const pkg of ['@playwright/test', 'playwright', 'playwright-core']) {
+    cpSync(`node_modules/${pkg}`, resolve(dest, 'node_modules', pkg), { recursive: true });
+  }
+  console.log(`Готово: ${dest}\nЗапускайте агента в цій теці. Перевірка: node factory.mjs check --dir=${dest}`);
+} else if (mode === 'demo') {
   const work = mkdtempSync(resolve(root, 'runs-demo-'));
   const build = (name, overlay) => {
     const dir = resolve(work, name);
