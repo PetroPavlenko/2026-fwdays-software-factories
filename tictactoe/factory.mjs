@@ -1,5 +1,5 @@
 // Запускач приймання TTT-01.
-//   node factory.mjs demo
+//   node factory.mjs demo [--dir=target] [--label=agent]   (еталони D1/D2/fixed + кандидат агента)
 //   node factory.mjs check [--dir=target] [--label=agent] [USD]
 //   node factory.mjs workspace <порожня-тека-поза-репозиторієм>
 //   node factory.mjs release <sha-маніфесту ≥12 hex> --approver=<ім'я людини>   (5.3: дозвіл релізу для конкретного SHA)
@@ -22,7 +22,7 @@ const mode = args.shift();
 const flags = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => a.slice(2).split('=')));
 const positional = args.filter(a => !a.startsWith('--'));
 if (!['demo', 'check', 'workspace', 'release'].includes(mode) || (['demo', 'check'].includes(mode) && positional[0] !== undefined && !/^\d+(\.\d+)?$/.test(positional[0]))) {
-  console.error('node factory.mjs demo | check [--dir=target] [--label=agent] [USD] | workspace <тека> | release <sha> --approver=<ім\'я> | release <sha> --verify');
+  console.error('node factory.mjs demo [--dir=target] [--label=agent] | check [--dir=target] [--label=agent] [USD] | workspace <тека> | release <sha> --approver=<ім\'я> | release <sha> --verify');
   process.exit(2);
 }
 
@@ -92,7 +92,7 @@ function check(dir, maker, usd) {
   const env = { CANDIDATE: dir };
   const gates = [];
   let verdict = 'ACCEPTED';
-  const attempts = maker === 'agent' && existsSync('runs/check')
+  const attempts = mode === 'check' && maker === 'agent' && existsSync('runs/check')
     ? readdirSync('runs/check').filter(n => n.endsWith('.json')).map(n => JSON.parse(readFileSync(`runs/check/${n}`))).filter(r => r.maker === 'agent' && r.contract === contract).length
     : 0;
 
@@ -123,7 +123,7 @@ function check(dir, maker, usd) {
   const report = {
     id, started, maker, task: approval.id, version: approval.version, contract, approval: approval.sha256,
     sha256: manifest(dir), control: treeHash('control'), e2e: treeHash('e2e'),
-    usd, attempts: maker === 'agent' ? attempts + 1 : undefined, gates, verdict, release: 'очікує рішення людини',
+    usd, attempts: mode === 'check' && maker === 'agent' ? attempts + 1 : undefined, gates, verdict, release: 'очікує рішення людини',
   };
   const out = `runs/${mode}`;
   mkdirSync(`${out}/${id}`, { recursive: true });
@@ -206,9 +206,14 @@ if (mode === 'release') {
     check(build('d1', 'd1'), 'scripted:D1', 0),
     check(build('d2', 'd2'), 'scripted:D2', 0),
     check(build('fixed'), 'scripted:fixed', 0),
+    check(resolve(flags.dir ?? 'target'), flags.label ?? 'agent', null),   // кандидат агента: той самий шлях, що й `check`
   ];
   rmSync(work, { recursive: true, force: true });
-  if (results.join() !== 'REJECTED,REJECTED,ACCEPTED') process.exitCode = 1;
+  const ok = results.join() === 'REJECTED,REJECTED,ACCEPTED,ACCEPTED';
+  console.log(ok
+    ? '\nDEMO OK: D1 і D2 відхилено, fixed і кандидат агента прийнято'
+    : `\nDEMO FAIL: очікувалось REJECTED,REJECTED,ACCEPTED,ACCEPTED, отримано ${results.join()}`);
+  if (!ok) process.exitCode = 1;
 } else {
   const dir = resolve(flags.dir ?? 'target');
   const usd = positional[0] === undefined ? null : Number(positional[0]);
